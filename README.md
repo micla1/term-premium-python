@@ -16,26 +16,26 @@ different implications than one driven by a repriced term premium.
 
 ## Status
 
-- ✅ **ACM** — three-step, closed-form OLS estimation (PCA factors → VAR(1) → cross-sectional
+- **ACM**: three-step, closed-form OLS estimation (PCA factors → VAR(1) → cross-sectional
   regression on excess returns, no-arbitrage price of risk in closed form). Validated against
   the officially published NY Fed series: fitted-yield correlation ≈ 0.99998 (RMSE ≈ 2bp),
   term-premium correlation ≈ 0.99 (RMSE ≈ 0.34pp) over 1971-2026.
-- ✅ **Kim-Wright** — same three-factor state and no-arbitrage pricing engine as ACM, price of
+- **Kim-Wright**: same three-factor state and no-arbitrage pricing engine as ACM, price of
   risk estimated instead by nonlinear least squares on the full yield cross-section. Fitted-yield
   quality matches ACM (RMSE ≈ 3bp), but the term-premium decomposition only partially tracks the
   officially published series (correlation ≈ 0.3-0.4) — see below for why that's the expected,
   informative result rather than an implementation failure.
-- ✅ **Extension 1 — does the term premium contaminate the recession signal?** Tests whether
+- **Extension 1: does the term premium contaminate the recession signal?** Tests whether
   stripping the term premium out of the yield-curve slope improves its recession-predicting
   power (following Bauer & Mertens, 2018). Result, reported honestly: in this replication, the
   **raw** slope predicts better in-sample than the expectations-only slope — the opposite of the
   motivating hypothesis — with a disclosed discussion of why (short-leg substitution, term-premium
   estimation noise, small recession sample).
-- ✅ **Extension 2 — a term-premium mean-reversion trading signal.** A no-hindsight duration
+- **Extension 2: a term-premium mean-reversion trading signal.** A no-hindsight duration
   z-score signal on the 10-year term premium, backtested net of transaction costs against an
   always-long-duration benchmark, reusing the same signal/backtest design as the companion r*
   repository.
-- 🔜 **Further extension** — survey-data anchoring (Blue Chip / SPF) for Kim-Wright.
+- **Further extension**: survey-data anchoring (Blue Chip / SPF) for Kim-Wright.
 
 ## The central finding
 
